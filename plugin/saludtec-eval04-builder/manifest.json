@@ -1,0 +1,12 @@
+{
+  "name": "SaludTec DS Builder (Evaluación 04)",
+  "id": "1700000000000404",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] },
+  "menu": [
+    { "name": "1 · Construir sistema DS-SaludTec", "command": "build" }
+  ]
+}
