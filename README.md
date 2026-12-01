@@ -1,8 +1,13 @@
 # DS-SaludTec — Sistema de diseño para la app de reserva de citas
 
 Sistema de diseño del proyecto **SaludTec**, una app móvil de reserva de citas para una clínica.
-El sistema se construyó en Figma (archivo `DS-Apellido-Eval03`) y este repositorio documenta sus
-fundamentos, componentes, tokens y decisiones de diseño.
+El sistema se está construyendo en Figma (archivo `DS-Apellido-Eval03`) y este repositorio reúne
+su documentación, sus design tokens y las evidencias del trabajo a medida que avanza.
+
+> **Estado del proyecto:** la documentación y los tokens están preparados; el archivo de Figma está
+> **en construcción** y las capturas de pantalla, la bitácora de IA y las verificaciones con
+> WebAIM están **pendientes**. Las secciones descriptivas de este README explican el diseño
+> previsto del sistema; no deben interpretarse como trabajo ya terminado en Figma.
 
 ![Figma](https://img.shields.io/badge/Figma-Design%20file-lightgrey)
 ![WCAG](https://img.shields.io/badge/WCAG-2.2%20AA-blue)
@@ -37,8 +42,8 @@ reutilizables (**Button**, **Input** y **Card**) que se validan en la pantalla *
 de un iPhone (390 × 844 px).
 
 El sistema está organizado en Figma en cuatro páginas: **Cover**, **Fundamentos** (color,
-tipografía y espaciado), **Componentes** y **Pantalla de prueba**. La filosofía del sistema es
-simple: los componentes nunca usan valores "sueltos" (hexadecimales, tamaños de texto o espaciados
+tipografía y espaciado), **Componentes** y **Pantalla de prueba**. La filosofía prevista del
+sistema es simple: los componentes nunca usan valores "sueltos" (hexadecimales, tamaños de texto o espaciados
 escritos a mano); todo se vincula a variables y estilos, de modo que cambiar un primitivo actualiza
 el sistema completo.
 
@@ -206,12 +211,12 @@ y los tamaños fuera de escala se reemplazan por el estilo más cercano.
 
 ### 4.2 Text styles, Spacing y Radius
 
-Se registraron los 8 text styles del laboratorio con la familia **Inter**: Heading/Display (40/48,
+Están previstos los 8 text styles del laboratorio con la familia **Inter**: Heading/Display (40/48,
 Bold), Heading/H1 (32/40, Bold), Heading/H2 (24/32, SemiBold), Heading/H3 (20/28, SemiBold),
 Body/Regular (16/24, Regular), Body/Small (14/20, Regular), Label/Medium (14/20, SemiBold) y
 Caption (12/16, Regular).
 
-También se crearon las colecciones de variables **Spacing** (`space/4`, `space/8`, `space/12`,
+También están previstas las colecciones de variables **Spacing** (`space/4`, `space/8`, `space/12`,
 `space/16`, `space/24`, `space/32`, `space/48`) y **Radius** (`radius/sm` = 4, `radius/md` = 8,
 `radius/lg` = 12), más el effect style **Elevation/1** (sombra Y=2, blur=8, negro al 12 %) para las
 cards.
@@ -308,7 +313,8 @@ de 120 px a la izquierda). También tiene los booleanos **Show image** y **Show 
 
 ### 5.3 Pantalla Reservar cita
 
-La pantalla **Reservar cita** (390 × 844 px, iPhone) se construyó solo con instancias del sistema:
+La pantalla **Reservar cita** (390 × 844 px, iPhone) está prevista para construirse solo con
+instancias del sistema:
 un Heading/H1 "Reserva tu cita", tres Input (Paciente, DNI con estado Error, Fecha con ícono de
 calendario), dos Card horizontales con médicos ("Dra. Rojas – Cardiología" y "Dr. Quispe –
 Pediatría", cada una con Button Primary "Elegir" y Button Ghost "Ver perfil") y un Button Primary
@@ -374,10 +380,10 @@ bitácora §8 y tablas de §3.2). La revisión quedó documentada en la bitácor
 
 ### 6.1 Repositorio
 
-Este repositorio (`evaluacion03-design-system`) contiene:
+Este repositorio (`evaluacion04-design-system`) contiene:
 
 ```
-evaluacion03-design-system/
+evaluacion04-design-system/
 ├── README.md          ← este archivo
 ├── tokens/
 │   └── tokens.json    ← tokens exportados en formato DTCG 2025.10
@@ -466,6 +472,9 @@ Criterios de verificación del Lab 12 y su estado:
 > **Pendiente:** marcar cada criterio solo cuando exista la captura que lo respalda.
 
 ## 10. Conclusión
+
+> **Borrador:** este texto se escribió como base y debe revisarse al finalizar el trabajo en Figma,
+> cuando existan las evidencias reales.
 
 Este proyecto me enseñó que un sistema de diseño no es una colección de colores bonitos, sino un
 conjunto de decisiones que se pueden defender. Las decisiones importantes las tomé yo, no la IA:
