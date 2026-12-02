@@ -108,9 +108,11 @@ async function T(str, style, color, o) {
   o = o || {};
   const t = figma.createText();
   try {
+    await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
     t.fontName = { family: 'Inter', style: 'Regular' };
     t.characters = str;
-    await t.setTextStyleIdAsync(TS[style].id);
+    if (TS[style]) await t.setTextStyleIdAsync(TS[style].id);
+    else { t.fontSize = 14; }
     if (color) t.fills = [pv(color)];
     t.name = (o.name || str).slice(0, 40);
     if (o.w) { t.textAutoResize = 'HEIGHT'; t.resize(o.w, t.height); }
@@ -118,18 +120,25 @@ async function T(str, style, color, o) {
     return t;
   } catch (e) { t.remove(); throw e; }
 }
-async function fx(n) { await n.setEffectStyleIdAsync(ES.id); }
+async function fx(n) { if (ES) { try { await n.setEffectStyleIdAsync(ES.id); } catch (e) { warn('effect style: ' + e.message); } } }
+// Crea una propiedad de componente sin abortar el componente si falla una sola.
+function addProp(set, name, type, def) {
+  try { return set.addComponentProperty(name, type, def); }
+  catch (e) { warn('addComponentProperty ' + name + ': ' + e.message); return null; }
+}
 function setP(inst, map) {
   const cp = inst.componentProperties, out = {};
   Object.keys(map).forEach(k => {
     const key = Object.keys(cp).find(x => x === k || x.indexOf(k + '#') === 0);
     if (key) out[key] = map[k]; else warn('Propiedad no encontrada: ' + k + ' en ' + inst.name);
   });
-  inst.setProperties(out);
+  if (Object.keys(out).length) inst.setProperties(out);
 }
 function tint(node, token, opacity) {
-  node.findAll(n => n.type !== 'FRAME' && n.type !== 'COMPONENT' && n.type !== 'INSTANCE' && 'strokes' in n && n.strokes.length > 0)
-    .forEach(n => { n.strokes = [pv(token, opacity)]; });
+  try {
+    node.findAll(n => n.type !== 'FRAME' && n.type !== 'COMPONENT' && n.type !== 'INSTANCE' && 'strokes' in n && n.strokes.length > 0)
+      .forEach(n => { try { n.strokes = [pv(token, opacity)]; } catch (e) { /* instancia de solo lectura */ } });
+  } catch (e) { /* tinte no disponible en este nodo */ }
 }
 
 // ------------------------- ICONOS -------------------------
@@ -152,6 +161,10 @@ function mkVar(coll, name, type, val) {
   v.setValueForMode(coll.modes[0].modeId, val); V[name] = v; return v;
 }
 async function buildTokens() {
+  // Precargar las fuentes usadas por los text styles y los textos (requerido por la API).
+  for (const f of [{ family: 'Inter', style: 'Regular' }, { family: 'Inter', style: 'Bold' }, { family: 'Inter', style: 'Semi Bold' }]) {
+    try { await figma.loadFontAsync(f); } catch (e) { warn('Fuente no disponible ' + f.style + ': ' + e.message); }
+  }
   const cp = mkColl('Primitives');
   Object.keys(PRIM).forEach(k => { RES[k] = PRIM[k]; mkVar(cp, k, 'COLOR', rgb(PRIM[k])); });
   const ct = mkColl('Tokens');
@@ -228,14 +241,14 @@ async function buildButton(body) {
   }
   const set = figma.combineAsVariants(comps, body);
   set.name = 'Button';
-  const kL = set.addComponentProperty('Label', 'TEXT', 'Button');
-  const kB = set.addComponentProperty('Show icon', 'BOOLEAN', true);
-  const kI = set.addComponentProperty('Icon', 'INSTANCE_SWAP', COMP['Icon/Arrow'].id);
+  const kL = addProp(set, 'Label', 'TEXT', 'Button');
+  const kB = addProp(set, 'Show icon', 'BOOLEAN', true);
+  const kI = addProp(set, 'Icon', 'INSTANCE_SWAP', COMP['Icon/Arrow'] ? COMP['Icon/Arrow'].id : '');
   set.children.forEach(c => {
     const lb = c.findOne(n => n.name === 'Label' && n.type === 'TEXT');
     const icn = c.findOne(n => n.name === 'Icon' && n.type === 'INSTANCE');
-    if (lb) lb.componentPropertyReferences = { characters: kL };
-    if (icn) icn.componentPropertyReferences = { visible: kB, mainComponent: kI };
+    if (lb && kL) { const r = {}; r.characters = kL; lb.componentPropertyReferences = r; }
+    if (icn) { const r = {}; if (kB) r.visible = kB; if (kI) r.mainComponent = kI; if (Object.keys(r).length) icn.componentPropertyReferences = r; }
   });
   set.description = 'Botón DS-SaludTec. Type: Primary/Secondary/Ghost · State: Default/Hover/Focus/Disabled (12 variantes). Auto layout horizontal, padding 12/24, gap 8, alto 44 px (≥24×24 WCAG 2.5.8). Props: Label (texto), Show icon (boolean), Icon (instance swap). Focus = anillo 2 px color/border/focus (WCAG 2.4.7).';
   fitSet(set, 24); COMP.Button = set; return set;
@@ -265,30 +278,30 @@ async function buildInput(body) {
     c.x = 24 + (i % 3) * 368; c.y = 24 + Math.floor(i / 3) * 132; comps.push(c);
   }
   const set = figma.combineAsVariants(comps, body); set.name = 'Input';
-  const kL = set.addComponentProperty('Label', 'TEXT', 'Label');
-  const kP = set.addComponentProperty('Placeholder', 'TEXT', 'Placeholder');
-  const kH = set.addComponentProperty('Helper', 'TEXT', 'Helper text');
-  const kSH = set.addComponentProperty('Show helper', 'BOOLEAN', true);
-  const kSI = set.addComponentProperty('Show icon', 'BOOLEAN', true);
-  const kIC = set.addComponentProperty('Icon', 'INSTANCE_SWAP', COMP['Icon/Calendar'].id);
+  const kL = addProp(set, 'Label', 'TEXT', 'Label');
+  const kP = addProp(set, 'Placeholder', 'TEXT', 'Placeholder');
+  const kH = addProp(set, 'Helper', 'TEXT', 'Helper text');
+  const kSH = addProp(set, 'Show helper', 'BOOLEAN', true);
+  const kSI = addProp(set, 'Show icon', 'BOOLEAN', true);
+  const kIC = addProp(set, 'Icon', 'INSTANCE_SWAP', COMP['Icon/Calendar'] ? COMP['Icon/Calendar'].id : '');
   set.children.forEach(c => {
     const lb = c.findOne(n => n.name === 'Label' && n.type === 'TEXT');
     const ph = c.findOne(n => n.name === 'Placeholder');
     const ht = c.findOne(n => n.name === 'Helper text');
     const hp = c.findOne(n => n.name === 'Helper' && n.type === 'FRAME');
     const icn = c.findOne(n => n.name === 'Icon' && n.type === 'INSTANCE');
-    if (lb) lb.componentPropertyReferences = { characters: kL };
-    if (ph) ph.componentPropertyReferences = { characters: kP };
-    if (ht) ht.componentPropertyReferences = { characters: kH };
-    if (hp) hp.componentPropertyReferences = { visible: kSH };
-    if (icn) icn.componentPropertyReferences = { visible: kSI, mainComponent: kIC };
+    const ref = (node, field, key) => { if (node && key) { const r = {}; r[field] = key; node.componentPropertyReferences = r; } };
+    ref(lb, 'characters', kL); ref(ph, 'characters', kP); ref(ht, 'characters', kH);
+    ref(hp, 'visible', kSH);
+    if (icn) { const r = {}; if (kSI) r.visible = kSI; if (kIC) r.mainComponent = kIC; if (Object.keys(r).length) icn.componentPropertyReferences = r; }
   });
   set.description = 'Campo de texto DS-SaludTec. State: Default, Focus, Filled, Error, Disabled. Auto layout vertical (gap space/4); campo de 44 px con borde color/border/default, radio radius/md, ancho 320 (min 200). Error = borde color/feedback/error + ícono + mensaje (WCAG 1.4.1, no solo color). Props: Label, Placeholder, Helper, Show helper, Show icon, Icon.';
   fitSet(set, 24); COMP.Input = set; return set;
 }
 async function buildCard(body) {
-  const bP = COMP.Button.findOne(n => n.name === 'Type=Primary, State=Default');
-  const bG = COMP.Button.findOne(n => n.name === 'Type=Ghost, State=Default');
+  const bP = COMP.Button && COMP.Button.findOne(n => n.name === 'Type=Primary, State=Default');
+  const bG = COMP.Button && COMP.Button.findOne(n => n.name === 'Type=Ghost, State=Default');
+  if (!bP || !bG) { warn('Card: no se encontraron las variantes de Button; se omite Card.'); return null; }
   const mkBtn = (variant, label) => {
     const b = variant.createInstance(); setP(b, { Label: label, 'Show icon': false }); return b;
   };
@@ -319,13 +332,13 @@ async function buildCard(body) {
   const v = await mk('Vertical'), h = await mk('Horizontal');
   v.x = 24; v.y = 24; h.x = 24 + 320 + 48; h.y = 24;
   const set = figma.combineAsVariants([v, h], body); set.name = 'Card';
-  const kI = set.addComponentProperty('Show image', 'BOOLEAN', true);
-  const kA = set.addComponentProperty('Show actions', 'BOOLEAN', true);
-  const kC = set.addComponentProperty('Caption', 'TEXT', 'Especialidad');
-  const kT = set.addComponentProperty('Title', 'TEXT', 'Nombre del médico');
-  const kD = set.addComponentProperty('Description', 'TEXT', 'Descripción breve del médico.');
-  const kS1 = set.addComponentProperty('Primary action', 'INSTANCE_SWAP', bP.id);
-  const kS2 = set.addComponentProperty('Secondary action', 'INSTANCE_SWAP', bG.id);
+  const kI = addProp(set, 'Show image', 'BOOLEAN', true);
+  const kA = addProp(set, 'Show actions', 'BOOLEAN', true);
+  const kC = addProp(set, 'Caption', 'TEXT', 'Especialidad');
+  const kT = addProp(set, 'Title', 'TEXT', 'Nombre del médico');
+  const kD = addProp(set, 'Description', 'TEXT', 'Descripción breve del médico.');
+  const kS1 = addProp(set, 'Primary action', 'INSTANCE_SWAP', bP ? bP.id : '');
+  const kS2 = addProp(set, 'Secondary action', 'INSTANCE_SWAP', bG ? bG.id : '');
   set.children.forEach(c => {
     const imgN = c.findOne(n => n.name === 'Image' && n.type === 'FRAME');
     const acN = c.findOne(n => n.name === 'Actions');
@@ -334,13 +347,10 @@ async function buildCard(body) {
     const des = c.findOne(n => n.name === 'Description');
     const pa = c.findOne(n => n.name === 'Primary action');
     const sa = c.findOne(n => n.name === 'Secondary action');
-    if (imgN) imgN.componentPropertyReferences = { visible: kI };
-    if (acN) acN.componentPropertyReferences = { visible: kA };
-    if (cap) cap.componentPropertyReferences = { characters: kC };
-    if (tit) tit.componentPropertyReferences = { characters: kT };
-    if (des) des.componentPropertyReferences = { characters: kD };
-    if (pa) pa.componentPropertyReferences = { mainComponent: kS1 };
-    if (sa) sa.componentPropertyReferences = { mainComponent: kS2 };
+    const ref = (node, field, key) => { if (node && key) { const r = {}; r[field] = key; node.componentPropertyReferences = r; } };
+    ref(imgN, 'visible', kI); ref(acN, 'visible', kA);
+    ref(cap, 'characters', kC); ref(tit, 'characters', kT); ref(des, 'characters', kD);
+    ref(pa, 'mainComponent', kS1); ref(sa, 'mainComponent', kS2);
   });
   set.description = 'Card de médico/especialidad DS-SaludTec. Layout: Vertical (320 px) y Horizontal (480 px, imagen 120 px a la izquierda). Contenido padding space/16, gap space/8, fondo color/bg/surface, radius/lg y Elevation/1. Acciones = instancias de Button (Primary "Elegir" y Ghost "Ver perfil"). Props: Show image, Show actions, Caption, Title, Description, Primary/Secondary action.';
   fitSet(set, 24); COMP.Card = set; return set;
@@ -360,7 +370,8 @@ async function buildScreen(page) {
   add(scr, await T('Reserva tu cita', 'Heading/H1', 'color/text/default'), 'FILL');
   // Inputs
   const mkInput = async (variant, props) => {
-    const src = COMP.Input.findOne(n => n.name === 'State=' + variant);
+    const src = COMP.Input && COMP.Input.findOne(n => n.name === 'State=' + variant);
+    if (!src) { warn('Pantalla: falta la variante Input State=' + variant); return null; }
     const inst = src.createInstance();
     setP(inst, props);
     add(scr, inst, 'FILL');
@@ -371,7 +382,8 @@ async function buildScreen(page) {
   await mkInput('Default', { Label: 'Fecha', Placeholder: 'DD/MM/AAAA', 'Show icon': true, Icon: COMP['Icon/Calendar'].id, 'Show helper': false });
   // Cards
   const mkCard = async (title, desc) => {
-    const src = COMP.Card.findOne(n => n.name === 'Layout=Horizontal');
+    const src = COMP.Card && COMP.Card.findOne(n => n.name === 'Layout=Horizontal');
+    if (!src) { warn('Pantalla: falta la variante Card Layout=Horizontal'); return null; }
     const inst = src.createInstance();
     setP(inst, { Title: title, Description: desc, Caption: 'Especialidad', 'Show image': true, 'Show actions': true });
     add(scr, inst, 'FILL');
@@ -380,10 +392,12 @@ async function buildScreen(page) {
   await mkCard('Dra. Rojas – Cardiología', 'Cardióloga · Consultorio 2 · Lun a Vie 8:00–14:00');
   await mkCard('Dr. Quispe – Pediatría', 'Pediatra · Consultorio 1 · Sáb 9:00–13:00');
   // Botón confirmar a ancho completo
-  const btnSrc = COMP.Button.findOne(n => n.name === 'Type=Primary, State=Default');
-  const confirm = btnSrc.createInstance();
-  setP(confirm, { Label: 'Confirmar reserva de cita médica', 'Show icon': false });
-  add(scr, confirm, 'FILL', 'FIXED');
+  const btnSrc = COMP.Button && COMP.Button.findOne(n => n.name === 'Type=Primary, State=Default');
+  if (btnSrc) {
+    const confirm = btnSrc.createInstance();
+    setP(confirm, { Label: 'Confirmar reserva de cita médica', 'Show icon': false });
+    add(scr, confirm, 'FILL', 'FIXED');
+  } else warn('Pantalla: falta Button Primary/Default para el botón confirmar.');
   return scr;
 }
 
@@ -434,11 +448,14 @@ async function buildCover(page) {
 // ------------------------- MAIN -------------------------
 async function build() {
   await figma.loadAllPagesAsync();
-  PG.cover = await safe('Cover', () => ensurePage(/cover/i, 'Cover'));
-  PG.found = await safe('Fundamentos', () => ensurePage(/fundamento/i, 'Fundamentos'));
-  PG.comp = await safe('Componentes', () => ensurePage(/componente/i, 'Componentes'));
-  PG.screens = await safe('Pantalla', () => ensurePage(/pantalla/i, 'Pantalla de prueba'));
-  if (!PG.cover || !PG.found || !PG.comp || !PG.screens) { warn('Faltan páginas: no se pudo continuar.'); return; }
+  PG.cover = await safe('Cover', () => ensurePage(/cover|portada/i, 'Cover'));
+  PG.found = await safe('Fundamentos', () => ensurePage(/fundamento|foundation/i, 'Fundamentos'));
+  PG.comp = await safe('Componentes', () => ensurePage(/component/i, 'Componentes'));
+  PG.screens = await safe('Pantalla', () => ensurePage(/pantalla|prueba|screen/i, 'Pantalla de prueba'));
+  if (!PG.cover || !PG.found || !PG.comp || !PG.screens) {
+    figma.closePlugin('No se encontraron las 4 páginas (Cover, Fundamentos, Componentes, Pantalla de prueba). Créalas y vuelve a ejecutar el plugin.');
+    return;
+  }
 
   await safe('tokens/estilos', buildTokens);
 
