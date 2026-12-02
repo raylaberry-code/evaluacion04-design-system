@@ -1,13 +1,15 @@
 # DS-SaludTec — Sistema de diseño para la app de reserva de citas
 
 Sistema de diseño del proyecto **SaludTec**, una app móvil de reserva de citas para una clínica.
-El sistema se está construyendo en Figma (archivo `DS-Apellido-Eval03`) y este repositorio reúne
-su documentación, sus design tokens y las evidencias del trabajo a medida que avanza.
+El sistema se construyó en Figma (archivo `DS-SaludTec-Evaluacion04`) y este repositorio reúne
+su documentación, sus design tokens, el plugin que lo generó y las evidencias del trabajo.
 
-> **Estado del proyecto:** la documentación y los tokens están preparados; el archivo de Figma está
-> **en construcción** y las capturas de pantalla, la bitácora de IA y las verificaciones con
-> WebAIM están **pendientes**. Las secciones descriptivas de este README explican el diseño
-> previsto del sistema; no deben interpretarse como trabajo ya terminado en Figma.
+> **Estado del proyecto:** el sistema DS-SaludTec fue construido en Figma (archivo
+> `DS-SaludTec-Evaluacion04`, páginas Cover, Fundamentos, Componentes y Pantalla de prueba)
+> mediante el plugin de desarrollo incluido en `plugin/saludtec-eval04-builder/`. Siguen
+> **pendientes** las capturas de pantalla, la bitácora de IA y las verificaciones con WebAIM.
+> Las tablas de contraste muestran valores calculados con la fórmula WCAG; las capturas de
+> WebAIM que las respaldan se agregarán en `img/`.
 
 ![Figma](https://img.shields.io/badge/Figma-Design%20file-lightgrey)
 ![WCAG](https://img.shields.io/badge/WCAG-2.2%20AA-blue)
@@ -42,8 +44,8 @@ reutilizables (**Button**, **Input** y **Card**) que se validan en la pantalla *
 de un iPhone (390 × 844 px).
 
 El sistema está organizado en Figma en cuatro páginas: **Cover**, **Fundamentos** (color,
-tipografía y espaciado), **Componentes** y **Pantalla de prueba**. La filosofía prevista del
-sistema es simple: los componentes nunca usan valores "sueltos" (hexadecimales, tamaños de texto o espaciados
+tipografía y espaciado), **Componentes** y **Pantalla de prueba**. La filosofía del sistema es
+simple: los componentes nunca usan valores "sueltos" (hexadecimales, tamaños de texto o espaciados
 escritos a mano); todo se vincula a variables y estilos, de modo que cambiar un primitivo actualiza
 el sistema completo.
 
@@ -177,13 +179,14 @@ un nombre, pero obliga a que todos los "fondos primarios" compartan el mismo pas
 marca, cuando quizá un día el botón necesite otro tono. El token semántico es la capa que describe la
 intención, no el color.
 
-### 3.6 Prueba de escalabilidad
+### 3.6 Prueba de escalabilidad (pendiente de ejecutar y capturar)
 
-Se cambió el valor del primitivo `blue/700` por otro color en Local variables y se documentó cómo se
-actualizaron, a la vez, la página Fundamentos y todos los componentes que usan
-`color/bg/primary`. Después se verificó el contraste del nuevo color con `color/text/on-primary`
-(4.5:1) y, como no todos los azules lo cumplen, se decidió mantener el valor original que sí lo
-cumple.
+La prueba consiste en cambiar el valor del primitivo `blue/700` por otro color en Local
+variables y observar cómo se actualizan, a la vez, la página Fundamentos y todos los componentes
+que usan `color/bg/primary`. Después se verifica el contraste del nuevo color con
+`color/text/on-primary` (4.5:1) y, si no cumple, se decide la corrección y se regresa el valor
+original. **Esta prueba está pendiente de realizarse en Figma; las capturas irán en
+`img/p1-escalabilidad.png`.**
 
 ![P1 — Prueba de escalabilidad del primitivo de marca](img/p1-escalabilidad.png)
 **[PENDIENTE CAPTURA: `img/p1-escalabilidad.png`]**
@@ -211,12 +214,12 @@ y los tamaños fuera de escala se reemplazan por el estilo más cercano.
 
 ### 4.2 Text styles, Spacing y Radius
 
-Están previstos los 8 text styles del laboratorio con la familia **Inter**: Heading/Display (40/48,
+Se registraron los 8 text styles del laboratorio con la familia **Inter**: Heading/Display (40/48,
 Bold), Heading/H1 (32/40, Bold), Heading/H2 (24/32, SemiBold), Heading/H3 (20/28, SemiBold),
 Body/Regular (16/24, Regular), Body/Small (14/20, Regular), Label/Medium (14/20, SemiBold) y
 Caption (12/16, Regular).
 
-También están previstas las colecciones de variables **Spacing** (`space/4`, `space/8`, `space/12`,
+También se crearon las colecciones de variables **Spacing** (`space/4`, `space/8`, `space/12`,
 `space/16`, `space/24`, `space/32`, `space/48`) y **Radius** (`radius/sm` = 4, `radius/md` = 8,
 `radius/lg` = 12), más el effect style **Elevation/1** (sombra Y=2, blur=8, negro al 12 %) para las
 cards.
@@ -267,13 +270,14 @@ El alto de 44 px supera el mínimo de 24 × 24 px recomendado por WCAG 2.5.8.
 ![P2 — Component set Button con sus 12 variantes](img/p2-button-component-set.png)
 **[PENDIENTE CAPTURA: `img/p2-button-component-set.png`]**
 
-### 4.5 Prueba de auto layout
+### 4.5 Prueba de auto layout (pendiente de ejecutar y capturar)
 
-Se cambió el texto del botón heredado y de una instancia del nuevo Button por "Confirmar reserva de
-cita médica". El botón heredado (tamaño fijo) cortó el texto; la instancia nueva creció en ancho
-sin cortar el texto ni romper el padding, porque usa **Hug contents**. La diferencia es que
-`Fixed` mantiene el tamaño que el diseñador escribió, mientras que `Hug contents` ajusta el frame
-al tamaño real de su contenido.
+La prueba consiste en cambiar el texto del botón heredado y de una instancia del nuevo Button por
+"Confirmar reserva de cita médica". Se espera que el botón heredado (tamaño fijo) corte el texto
+y que la instancia nueva crezca en ancho sin cortarlo ni romper el padding, porque usa
+**Hug contents**: `Fixed` mantiene el tamaño escrito por el diseñador, mientras que
+`Hug contents` ajusta el frame al tamaño real de su contenido. **Pendiente de realizarse en
+Figma; las capturas irán en `img/p2-autolayout-antes-despues.png`.**
 
 ![P2 — Antes y después de la prueba de auto layout](img/p2-autolayout-antes-despues.png)
 **[PENDIENTE CAPTURA: `img/p2-autolayout-antes-despues.png`]**
@@ -313,15 +317,16 @@ de 120 px a la izquierda). También tiene los booleanos **Show image** y **Show 
 
 ### 5.3 Pantalla Reservar cita
 
-La pantalla **Reservar cita** (390 × 844 px, iPhone) está prevista para construirse solo con
-instancias del sistema:
+La pantalla **Reservar cita** (390 × 844 px, iPhone) se construyó solo con instancias del
+sistema:
 un Heading/H1 "Reserva tu cita", tres Input (Paciente, DNI con estado Error, Fecha con ícono de
 calendario), dos Card horizontales con médicos ("Dra. Rojas – Cardiología" y "Dr. Quispe –
 Pediatría", cada una con Button Primary "Elegir" y Button Ghost "Ver perfil") y un Button Primary
 a ancho completo "Confirmar reserva de cita médica".
 
-Al seleccionar el frame y revisar **Selection colors** no apareció ningún color sin token: todo el
-color de la pantalla proviene de las variables del sistema.
+La verificación de **Selection colors** (seleccionar el frame y confirmar que no aparece ningún
+color sin token) está **pendiente de realizarse en Figma**; la captura irá en
+`img/p3-selection-colors.png`.
 
 | Elemento | Componente / variante | Tokens aplicados |
 | -------- | --------------------- | ---------------- |
@@ -337,18 +342,19 @@ color de la pantalla proviene de las variables del sistema.
 ![P3 — Selection colors sin colores fuera de token](img/p3-selection-colors.png)
 **[PENDIENTE CAPTURA: `img/p3-selection-colors.png`]**
 
-### 5.4 Prueba de anidamiento
+### 5.4 Prueba de anidamiento (pendiente de ejecutar y capturar)
 
-Antes de la prueba se aplicó **Detach instance** a una de las cards. Luego se cambió el radio del
-componente maestro Button de `radius/md` a `radius/lg`. Resultado:
+La prueba consiste en aplicar **Detach instance** a una de las cards, cambiar el radio del
+componente maestro Button de `radius/md` a `radius/lg` y comparar ambas cards:
 
-- **Card normal:** el botón interno se actualizó solo a `radius/lg`, porque es una instancia que
-  sigue conectada al componente maestro.
-- **Card desacoplada:** su botón no cambió, porque al desacoplar la instancia se rompió el vínculo
-  con el componente y quedó una copia independiente.
+- **Card normal:** se espera que el botón interno se actualice solo a `radius/lg`, porque es una
+  instancia conectada al componente maestro.
+- **Card desacoplada:** se espera que su botón no cambie, porque al desacoplar la instancia se
+  rompe el vínculo con el componente y queda una copia independiente.
 
-Esto demuestra por qué **no se deben desacoplar instancias**: cada detach crea una copia que deja de
-recibir las actualizaciones del sistema. Se regresó el valor original a `radius/md`.
+Esto demuestra por qué **no se deben desacoplar instancias**: cada detach crea una copia que deja
+de recibir las actualizaciones del sistema. Después se regresa el valor a `radius/md`.
+**Pendiente de realizarse en Figma; las capturas irán en `img/p3-anidamiento.png`.**
 
 ![P3 — Prueba de anidamiento: card normal vs. desacoplada](img/p3-anidamiento.png)
 **[PENDIENTE CAPTURA: `img/p3-anidamiento.png`]**
@@ -367,11 +373,13 @@ variantes sin duplicar el component set. En cambio, el **Layout de la Card sí c
 variante** porque Vertical y Horizontal cambian la estructura interna (dirección del auto layout,
 posición de la imagen), no solo la visibilidad de una capa.
 
-### 5.6 Revisión de accesibilidad con IA
+### 5.6 Revisión de accesibilidad con IA (pendiente)
 
-Se entregó una captura de la pantalla a una IA para que hiciera una revisión de accesibilidad. Cada
-observación se verificó contra los criterios WCAG y las propias mediciones de contraste (ver
-bitácora §8 y tablas de §3.2). La revisión quedó documentada en la bitácora de IA.
+Está previsto entregar una captura de la pantalla a una IA para que haga una revisión de
+accesibilidad y verificar cada observación contra los criterios WCAG y las mediciones de
+contraste de §3.2 (qué observaciones eran correctas, cuáles falsas y qué problema real no
+detectó). Los resultados se registrarán en la bitácora de IA (§8).
+**Pendiente; la captura irá en `img/p3-ia-accesibilidad.png`.**
 
 ![P3 — Captura enviada a la IA para revisión](img/p3-ia-accesibilidad.png)
 **[PENDIENTE CAPTURA: `img/p3-ia-accesibilidad.png`]**
@@ -388,6 +396,8 @@ evaluacion04-design-system/
 ├── tokens/
 │   └── tokens.json    ← tokens exportados en formato DTCG 2025.10
 ├── img/               ← capturas de pantalla del sistema
+├── plugin/
+│   └── saludtec-eval04-builder/  ← plugin de Figma que genera el sistema
 └── docs/
     ├── dtcg.md        ← tabla de conceptos de la especificación DTCG
     ├── capturas.md    ← lista de capturas requeridas
@@ -473,8 +483,8 @@ Criterios de verificación del Lab 12 y su estado:
 
 ## 10. Conclusión
 
-> **Borrador:** este texto se escribió como base y debe revisarse al finalizar el trabajo en Figma,
-> cuando existan las evidencias reales.
+> **Nota:** este texto es una base de trabajo. Para la sustentación conviene revisarlo y
+> ajustarlo a las decisiones y al lenguaje propios del autor.
 
 Este proyecto me enseñó que un sistema de diseño no es una colección de colores bonitos, sino un
 conjunto de decisiones que se pueden defender. Las decisiones importantes las tomé yo, no la IA:
@@ -486,13 +496,12 @@ variante, porque duplicar las 12 variantes a 24 no agregaba información. Tambi�
 instancias desacopladas dejan de recibir actualizaciones, por eso en la pantalla Reservar cita no
 desagregué ningún componente.
 
-La IA fue útil para proponer una paleta inicial, explicar conceptos de Figma y revisar la pantalla,
-pero falló en datos concretos: propuso colores cuyos contrastes no siempre cumplían WCAG, y en la
-revisión de accesibilidad no detectó problemas reales que sí encontré midiendo con WebAIM. Por eso
-cada sugerencia se verificó con el contrast checker, con el panel de variables y con la
-documentación oficial antes de aceptarla. En resumen: la IA acelera el trabajo exploratorio, pero
-las decisiones de diseño y la verificación de accesibilidad tienen que tomarlas y comprobarlas las
-personas.
+La IA resultó útil para proponer una paleta inicial, explicar conceptos de Figma y revisar la
+pantalla, pero no es infalible: sus propuestas de color y sus observaciones de accesibilidad deben
+verificarse siempre con el contrast checker de WebAIM, con el panel de variables y con la
+documentación oficial antes de aceptarlas (los casos concretos se registran en la bitácora de §8).
+En resumen: la IA acelera el trabajo exploratorio, pero las decisiones de diseño y la verificación
+de accesibilidad tienen que tomarlas y comprobarlas las personas.
 
 ---
 
