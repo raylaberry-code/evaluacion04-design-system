@@ -12,6 +12,7 @@ completarlo.**
 - [x] `tokens/tokens.json` en formato DTCG 2025.10.
 - [x] README con badges, índice, secciones por pregunta, diagrama Mermaid, bitácora vacía,
       checklist y conclusión.
+- [x] 19 capturas reales integradas en `img/` (ver `docs/capturas.md`).
 
 ## Datos pendientes
 
@@ -22,15 +23,26 @@ completarlo.**
       cuando exista su valor y verificar contraste 4.5:1 con texto blanco.
 - [ ] Bitácora de IA: completar las 6 filas con interacciones reales.
 - [ ] Conclusión del README: revisar el texto y ajustarlo a las decisiones propias.
-- [ ] Capturas de pantalla: ver `docs/capturas.md`.
+
+## Capturas pendientes (faltan en `img/`)
+
+- [ ] `p1-inventario.png` — tabla de inventario del prototipo (complementaria; la tabla ya está
+      escrita en §3.1).
+- [ ] `p1-webaim-despues-*.png` — WebAIM de las 7 combinaciones de tokens (obligatoria para
+      respaldar la tabla "después" de §3.2 y los criterios 5–6 del checklist).
+- [ ] `p1-escalabilidad-antes.png` — estado previo al cambio de `blue/700` (ya existe la
+      captura "después").
+- [ ] `p2-boton-heredado.png` — botón heredado diagnosticado (complementaria; el diagnóstico
+      está en tabla §4.3).
+- [ ] `p2-autolayout-antes-despues.png` — prueba de auto layout con texto largo (obligatoria).
+- [ ] `p3-anidamiento-desacoplada.png` — card desacoplada (ya existe la normal).
+- [ ] `p3-ia-accesibilidad.png` — opcional; puede reutilizarse `p3-pantalla-reservar-cita.png`.
 
 ## Pruebas de Figma pendientes de ejecutar y capturar
 
-- [ ] WebAIM Contrast Checker: tabla "antes" (prototipo) y "después" (tokens), con capturas.
-- [ ] Prueba de escalabilidad: cambiar `blue/700` y documentar propagación + contraste.
+- [ ] WebAIM Contrast Checker "después" (tokens del sistema) con capturas.
 - [ ] Prueba de auto layout del Button con texto largo (antes/después).
-- [ ] Prueba de anidamiento: Detach instance en una Card + cambio radius/md → radius/lg.
-- [ ] Selection colors de la pantalla Reservar cita (sin colores fuera de token).
+- [ ] Prueba de anidamiento: falta la mitad "desacoplada" (cambio de radius ya documentado).
 - [ ] Revisión de accesibilidad con IA sobre captura de la pantalla + verificación WCAG.
 
 ## Verificaciones que faltan (no dar por hechas)

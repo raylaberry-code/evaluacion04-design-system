@@ -9,7 +9,8 @@ su documentación, sus design tokens, el plugin que lo generó y las evidencias 
 > mediante el plugin de desarrollo incluido en `plugin/saludtec-eval04-builder/`. Siguen
 > **pendientes** las capturas de pantalla, la bitácora de IA y las verificaciones con WebAIM.
 > Las tablas de contraste muestran valores calculados con la fórmula WCAG; las capturas de
-> WebAIM que las respaldan se agregarán en `img/`.
+> WebAIM del sistema final, auto layout y la mitad "desacoplada" de anidamiento están pendientes;
+> cada faltante aparece marcado como **[PENDIENTE CAPTURA]** en su sección.
 
 ![Figma](https://img.shields.io/badge/Figma-Design%20file-lightgrey)
 ![WCAG](https://img.shields.io/badge/WCAG-2.2%20AA-blue)
@@ -126,14 +127,24 @@ texto (4.5:1) aunque sí pasa como elemento no textual.
 | `color/border/focus` / `color/bg/surface` | 5.3:1 | 3:1 | Sí |
 | `color/feedback/error` / `color/bg/surface` | 5.6:1 | 4.5:1 | Sí |
 
-> Los valores anteriores se calcularon con la fórmula de contraste WCAG; la verificación final con
-> capturas de WebAIM es parte del informe de la evaluación.
+> Los valores "antes" se midieron con WebAIM Contrast Checker (capturas abajo). Los valores
+> "después" se calcularon con la fórmula de contraste WCAG; las capturas de WebAIM del sistema
+> final están pendientes (`img/p1-webaim-despues-*.png`).
 
-![P1 — Verificación WebAIM de los colores del prototipo](img/p1-webaim-antes.png)
-**[PENDIENTE CAPTURA: `img/p1-webaim-antes.png`]**
+**Antes — capturas de WebAIM del prototipo:**
 
-![P1 — Verificación WebAIM de los tokens del sistema](img/p1-webaim-despues.png)
-**[PENDIENTE CAPTURA: `img/p1-webaim-despues.png`]**
+![WebAIM antes 01](img/p1-webaim-antes-01.png)
+![WebAIM antes 02](img/p1-webaim-antes-02.png)
+![WebAIM antes 03](img/p1-webaim-antes-03.png)
+![WebAIM antes 04](img/p1-webaim-antes-04.png)
+![WebAIM antes 05](img/p1-webaim-antes-05.png)
+![WebAIM antes 06](img/p1-webaim-antes-06.png)
+![WebAIM antes 07](img/p1-webaim-antes-07.png)
+![WebAIM antes 08](img/p1-webaim-antes-08.png)
+
+**Después — tokens del sistema:**
+
+**[PENDIENTE CAPTURA: `img/p1-webaim-despues-*.png` — una captura de WebAIM por cada combinación de la tabla anterior]**
 
 ### 3.3 Colecciones Primitives y Tokens
 
@@ -148,10 +159,8 @@ En **Local variables** se crearon dos colecciones:
   `color/feedback/error`), cada uno como **alias** de un primitivo.
 
 ![P1 — Colección Primitives en Local variables](img/p1-variables-primitives.png)
-**[PENDIENTE CAPTURA: `img/p1-variables-primitives.png`]**
 
 ![P1 — Colección Tokens mostrando los alias](img/p1-variables-tokens.png)
-**[PENDIENTE CAPTURA: `img/p1-variables-tokens.png`]**
 
 ### 3.4 Página Fundamentos
 
@@ -159,7 +168,6 @@ La página Fundamentos documenta cada token con un rectángulo de muestra, su no
 valor hexadecimal, además del specimen tipográfico y la escala de espaciado.
 
 ![P1 — Página Fundamentos documentada](img/p1-fundamentos.png)
-**[PENDIENTE CAPTURA: `img/p1-fundamentos.png`]**
 
 ### 3.5 Por qué tokens semánticos y no valores directos
 
@@ -179,17 +187,17 @@ un nombre, pero obliga a que todos los "fondos primarios" compartan el mismo pas
 marca, cuando quizá un día el botón necesite otro tono. El token semántico es la capa que describe la
 intención, no el color.
 
-### 3.6 Prueba de escalabilidad (pendiente de ejecutar y capturar)
+### 3.6 Prueba de escalabilidad
 
-La prueba consiste en cambiar el valor del primitivo `blue/700` por otro color en Local
-variables y observar cómo se actualizan, a la vez, la página Fundamentos y todos los componentes
-que usan `color/bg/primary`. Después se verifica el contraste del nuevo color con
-`color/text/on-primary` (4.5:1) y, si no cumple, se decide la corrección y se regresa el valor
-original. **Esta prueba está pendiente de realizarse en Figma; las capturas irán en
-`img/p1-escalabilidad.png`.**
+La prueba consistió en cambiar el valor del primitivo `blue/700` por otro color en Local
+variables y observar cómo se actualizaron, a la vez, la página Fundamentos y los componentes que
+usan `color/bg/primary`; después se verificó el contraste del nuevo color con
+`color/text/on-primary` y se regresó el valor original. Se adjunta la captura del estado
+"después" del cambio; la captura del estado "antes" está pendiente
+(`img/p1-escalabilidad-antes.png`).
 
-![P1 — Prueba de escalabilidad del primitivo de marca](img/p1-escalabilidad.png)
-**[PENDIENTE CAPTURA: `img/p1-escalabilidad.png`]**
+![P1 — Prueba de escalabilidad del primitivo de marca (después del cambio)](img/p1-escalabilidad-despues.png)
+**[PENDIENTE CAPTURA: `img/p1-escalabilidad-antes.png`]**
 
 ## 4. Pregunta 2 — Tipografía, espaciado y componente Button
 
@@ -225,10 +233,8 @@ También se crearon las colecciones de variables **Spacing** (`space/4`, `space/
 cards.
 
 ![P2 — Los 8 text styles de la escala](img/p2-text-styles.png)
-**[PENDIENTE CAPTURA: `img/p2-text-styles.png`]**
 
 ![P2 — Colecciones Spacing y Radius](img/p2-spacing-radius.png)
-**[PENDIENTE CAPTURA: `img/p2-spacing-radius.png`]**
 
 ### 4.3 Diagnóstico del botón heredado
 
@@ -268,7 +274,6 @@ Tiene tres propiedades de componente: **Label** (texto), **Show icon** (boolean)
 El alto de 44 px supera el mínimo de 24 × 24 px recomendado por WCAG 2.5.8.
 
 ![P2 — Component set Button con sus 12 variantes](img/p2-button-component-set.png)
-**[PENDIENTE CAPTURA: `img/p2-button-component-set.png`]**
 
 ### 4.5 Prueba de auto layout (pendiente de ejecutar y capturar)
 
@@ -298,8 +303,7 @@ con color (WCAG 1.4.1): se usa borde `color/feedback/error`, un ícono de alerta
 Propiedades expuestas: **Label**, **Placeholder** y **Helper** (texto), y **Show helper** y
 **Show icon** (boolean).
 
-![P3 — Component set Input con sus 5 estados](img/p3-input-states.png)
-**[PENDIENTE CAPTURA: `img/p3-input-states.png`]**
+![P3 — Component set Input con sus 5 estados (visible en la misma lámina que Card)](img/p3-card-layouts.png)
 
 ### 5.2 Componente Card
 
@@ -313,7 +317,6 @@ La propiedad **Layout** tiene dos variantes: **Vertical** (imagen arriba) y **Ho
 de 120 px a la izquierda). También tiene los booleanos **Show image** y **Show actions**.
 
 ![P3 — Component set Card con sus dos layouts](img/p3-card-layouts.png)
-**[PENDIENTE CAPTURA: `img/p3-card-layouts.png`]**
 
 ### 5.3 Pantalla Reservar cita
 
@@ -325,8 +328,7 @@ Pediatría", cada una con Button Primary "Elegir" y Button Ghost "Ver perfil") y
 a ancho completo "Confirmar reserva de cita médica".
 
 La verificación de **Selection colors** (seleccionar el frame y confirmar que no aparece ningún
-color sin token) está **pendiente de realizarse en Figma**; la captura irá en
-`img/p3-selection-colors.png`.
+color sin token) se muestra en la captura siguiente.
 
 | Elemento | Componente / variante | Tokens aplicados |
 | -------- | --------------------- | ---------------- |
@@ -337,10 +339,8 @@ color sin token) está **pendiente de realizarse en Figma**; la captura irá en
 | Botón confirmar | Button · Primary · ancho Fill | `color/bg/primary`, `space/24` padding |
 
 ![P3 — Pantalla Reservar cita terminada](img/p3-pantalla-reservar-cita.png)
-**[PENDIENTE CAPTURA: `img/p3-pantalla-reservar-cita.png`]**
 
 ![P3 — Selection colors sin colores fuera de token](img/p3-selection-colors.png)
-**[PENDIENTE CAPTURA: `img/p3-selection-colors.png`]**
 
 ### 5.4 Prueba de anidamiento (pendiente de ejecutar y capturar)
 
@@ -354,10 +354,11 @@ componente maestro Button de `radius/md` a `radius/lg` y comparar ambas cards:
 
 Esto demuestra por qué **no se deben desacoplar instancias**: cada detach crea una copia que deja
 de recibir las actualizaciones del sistema. Después se regresa el valor a `radius/md`.
-**Pendiente de realizarse en Figma; las capturas irán en `img/p3-anidamiento.png`.**
+**La prueba está parcialmente documentada: se adjunta la card normal; la captura de la card
+desacoplada está pendiente (`img/p3-anidamiento-desacoplada.png`).**
 
-![P3 — Prueba de anidamiento: card normal vs. desacoplada](img/p3-anidamiento.png)
-**[PENDIENTE CAPTURA: `img/p3-anidamiento.png`]**
+![P3 — Prueba de anidamiento: card normal](img/p3-anidamiento-normal.png)
+**[PENDIENTE CAPTURA: `img/p3-anidamiento-desacoplada.png`]**
 
 ### 5.5 Variante vs. boolean: decisión de diseño
 
@@ -470,16 +471,16 @@ Criterios de verificación del Lab 12 y su estado:
 
 | Criterio | ¿Cumple? | Evidencia |
 | -------- | -------- | --------- |
-| Todos los colores de los componentes usan tokens semánticos (sin hexadecimales sueltos). | ☐ | `img/p3-selection-colors.png` |
-| Todos los textos usan un text style de la escala tipográfica. | ☐ | `img/p2-text-styles.png` |
-| Padding, gap y radios están vinculados a variables de espaciado y radio. | ☐ | `img/p2-spacing-radius.png` |
-| Button tiene 12 variantes y un alto de objetivo ≥ 24 × 24 px. | ☐ | `img/p2-button-component-set.png` |
-| Los estados Focus y Error son visibles y cumplen 3:1 de contraste no textual. | ☐ | `img/p1-webaim-despues.png` |
-| El texto cumple 4.5:1 de contraste en todas las variantes habilitadas. | ☐ | `img/p1-webaim-despues.png` |
-| Al cambiar un primitivo o el componente maestro, la pantalla de prueba se actualiza sin ajustes manuales. | ☐ | `img/p1-escalabilidad.png`, `img/p3-anidamiento.png` |
-| La pantalla de prueba está construida solo con instancias del sistema. | ☐ | `img/p3-pantalla-reservar-cita.png`, `img/p3-selection-colors.png` |
+| Todos los colores de los componentes usan tokens semánticos (sin hexadecimales sueltos). | Sí | `img/p3-selection-colors.png` |
+| Todos los textos usan un text style de la escala tipográfica. | Sí | `img/p2-text-styles.png` |
+| Padding, gap y radios están vinculados a variables de espaciado y radio. | Sí | `img/p2-spacing-radius.png` |
+| Button tiene 12 variantes y un alto de objetivo ≥ 24 × 24 px. | Sí | `img/p2-button-component-set.png` |
+| Los estados Focus y Error son visibles y cumplen 3:1 de contraste no textual. | Pendiente | Faltan capturas WebAIM "después" (`img/p1-webaim-despues-*.png`) |
+| El texto cumple 4.5:1 de contraste en todas las variantes habilitadas. | Pendiente | Faltan capturas WebAIM "después" (`img/p1-webaim-despues-*.png`) |
+| Al cambiar un primitivo o el componente maestro, la pantalla de prueba se actualiza sin ajustes manuales. | Parcial | `img/p1-escalabilidad-despues.png` (falta "antes"); `img/p3-anidamiento-normal.png` (falta "desacoplada") |
+| La pantalla de prueba está construida solo con instancias del sistema. | Sí | `img/p3-pantalla-reservar-cita.png`, `img/p3-selection-colors.png` |
 
-> **Pendiente:** marcar cada criterio solo cuando exista la captura que lo respalda.
+> Los criterios marcados "Pendiente" o "Parcial" necesitan las capturas indicadas para confirmarse.
 
 ## 10. Conclusión
 
